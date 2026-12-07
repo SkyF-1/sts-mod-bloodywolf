@@ -14,6 +14,8 @@ public sealed class Headbutt : BloodywolfCardModel
         new DamageVar(5, ValueProp.Move),
 		new RepeatVar(2)
     ];
+    protected override bool ShouldGlowGoldInternal => HotTakeHistory.LastTriggered(base.Owner) != null;
+
 	public Headbutt()
 		: base(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 	{

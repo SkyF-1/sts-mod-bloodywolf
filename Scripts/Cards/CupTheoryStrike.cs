@@ -4,23 +4,21 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Models.Powers;
-using MegaCrit.Sts2.Core.Entities.Creatures;
-using MegaCrit.Sts2.Core.Models;
 using StsModBloodywolf.Scripts.Pools;
 using StsModBloodywolf.Scripts.Powers;
-using StsModBloodywolf.Scripts.DynamicVars;
-using MegaCrit.Sts2.Core.Commands.Builders;
-using StsModBloodywolf.Scripts.Commands;
 
 namespace StsModBloodywolf.Scripts.Cards;
 
 public sealed class CupTheoryStrike : BloodywolfCardModel
 {/// 杯论打击
 	protected override HashSet<CardTag> CanonicalTags => new HashSet<CardTag> { CardTag.Strike };
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips => new List<IHoverTip>
+    {
+        HoverTipFactory.FromPower<CupLossPower>()
+    };
     protected override IEnumerable<DynamicVar> CanonicalVars => new List<DynamicVar>
     {
-        new TrollVar(10m)
+        new DamageVar(7m, ValueProp.Move)
     };
 
 	public CupTheoryStrike()
@@ -28,17 +26,19 @@ public sealed class CupTheoryStrike : BloodywolfCardModel
 	{
 	}
     public override string PortraitPath => AssetProfile.PortraitPath!;
+
+    // 从杯级丧失的敌人转移的格挡翻倍
+    public override decimal CupLossBlockTransferMultiplier => 2m;
+
     protected override async Task OnPlayEffect(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
 		ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
-		await TrollCmd.Troll(base.DynamicVars[TrollVar.Key].BaseValue)
-			.FromCard(this)
-			.Targeting(cardPlay.Target)
+		await DamageCmd.Attack(base.DynamicVars.Damage.BaseValue).FromCardCompat(this, cardPlay).Targeting(cardPlay.Target)
 			.WithHitFx("vfx/vfx_bloody_impact")
 			.Execute(choiceContext);
 	}
 	protected override void OnUpgrade()
 	{
-		base.DynamicVars[TrollVar.Key].UpgradeValueBy(4m);
+		base.DynamicVars.Damage.UpgradeValueBy(2m);
 	}
 }

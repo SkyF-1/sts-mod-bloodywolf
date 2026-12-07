@@ -51,7 +51,7 @@
       ]
     },
     {
-      "label": "Build Stable 0.107.1",
+      "label": "Build Stable 0.111.1",
       "type": "shell",
       "command": "powershell.exe",
       "args": [
@@ -62,7 +62,7 @@
         "-File",
         "${workspaceFolder}\\scripts\\build-dual.ps1",
         "-Target",
-        "0.107.1"
+        "0.111.1"
       ],
       "group": "build",
       "problemMatcher": [
@@ -70,7 +70,7 @@
       ]
     },
     {
-      "label": "Build Beta 0.113.0",
+      "label": "Build Beta 0.114.0",
       "type": "shell",
       "command": "powershell.exe",
       "args": [
@@ -81,7 +81,7 @@
         "-File",
         "${workspaceFolder}\\scripts\\build-dual.ps1",
         "-Target",
-        "0.113.0"
+        "0.114.0"
       ],
       "group": "build",
       "problemMatcher": [

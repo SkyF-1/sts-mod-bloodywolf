@@ -2,11 +2,9 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.ValueProps;
 using StsModBloodywolf.Scripts.DynamicVars;
 using StsModBloodywolf.Scripts.Pools;
 using StsModBloodywolf.Scripts.Commands;
-using StsModBloodywolf.Scripts.Powers;
 
 namespace StsModBloodywolf.Scripts.Cards;
 
@@ -15,11 +13,11 @@ public sealed class TrollBack : BloodywolfCardModel
     /// 反串
     protected override IEnumerable<DynamicVar> CanonicalVars => new List<DynamicVar>
     {
-        new TrollVar(1m)
+        new TrollVar(10m)
     };
 
     public TrollBack()
-        : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
+        : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
     }
 
@@ -28,11 +26,15 @@ public sealed class TrollBack : BloodywolfCardModel
     protected override async Task OnPlayEffect(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
 		ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
-        await PowerCmd.Apply<TrollBackPower>(choiceContext, cardPlay.Target, DynamicVars[TrollVar.Key].BaseValue, base.Owner.Creature, this);
+        await TrollCmd.Troll(base.DynamicVars[TrollVar.Key].BaseValue)
+            .FromCard(this)
+            .Targeting(cardPlay.Target)
+            .WithHitFx("vfx/vfx_flying_slash")
+            .Execute(choiceContext);
     }
 
     protected override void OnUpgrade()
     {
-        base.EnergyCost.UpgradeBy(-1);
+        base.DynamicVars[TrollVar.Key].UpgradeValueBy(3m);
     }
 }

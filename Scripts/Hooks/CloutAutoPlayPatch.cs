@@ -68,9 +68,10 @@ internal static class CloutAutoPlayPatch
             return;
 
         var plan = SecondaryResourcePaymentResolver.Plan(card);
+        // X 费用行的 Cost 为 0，要按待支付量（全部可用影响）结算，否则会被当成无需支付
         int cost = plan.Lines
             .Where(line => !line.IsFree && line.ResourceId == BloodywolfResources.CloutId)
-            .Sum(line => line.Cost);
+            .Sum(line => line.CostsX ? line.AmountToSpend : line.Cost);
         if (cost <= 0)
             return;
 

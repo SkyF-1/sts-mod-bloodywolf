@@ -39,6 +39,7 @@ public class Entry
 		{
 			TrollHistoryManager.Clear();
 			HotTakeHistory.Clear();
+			BroadcastDamageTracker.Clear();
 		};
 	}
 }

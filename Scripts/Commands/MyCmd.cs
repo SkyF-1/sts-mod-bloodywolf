@@ -18,10 +18,10 @@ public static class MyCmd
 
     private static T GetRunModel<T>(CardModel card) where T : HookedSingletonModel
     {
-#if STS2_API_0_113_0
+#if STS2_API_0_114_0
         return card.Owner.RunState.RunModels.OfType<T>().SingleOrDefault()
             ?? throw new InvalidOperationException($"Current run does not contain {typeof(T).Name}.");
-#elif STS2_API_0_107_1
+#elif STS2_API_0_111_1
         return ModelDb.Singleton<T>();
 #else
 #error Unsupported Sts2ApiCompat. Add an explicit MyCmd run-model branch.

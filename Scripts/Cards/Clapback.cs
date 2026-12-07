@@ -54,13 +54,7 @@ public sealed class Clapback : BloodywolfCardModel
 				costs.ClearDuration(SecondaryResourceCostDuration.ThisTurn);
 		}
 	}
-#if STS2_API_0_107_1
-	protected override PileType GetResultPileTypeForCardPlay()
-	{
-		PileType resultPileType = base.GetResultPileTypeForCardPlay();
-		return resultPileType == PileType.Discard ? PileType.Hand : resultPileType;
-	}
-#elif STS2_API_0_113_0
+#if STS2_API_0_111_1 || STS2_API_0_114_0
 	protected override CardLocation GetResultLocationForCardPlay()
 	{
 		CardLocation resultLocationForCardPlay = base.GetResultLocationForCardPlay();

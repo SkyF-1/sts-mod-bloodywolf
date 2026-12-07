@@ -38,10 +38,10 @@ public class Bloodywolf : ModCharacterTemplate<BloodywolfCardPool, BloodywolfRel
             CharacterSelectSfx: BloodywolfAudioService.CharacterSelectSfxEvent,
             CharacterTransitionSfx: "event:/sfx/ui/wipe_ironclad"),
         Multiplayer: new CharacterMultiplayerAssetSet(
-            ArmPointingTexturePath: "res://StsModBloodywolf/scenes/bloodywolf_arm_pointing.png",
-            ArmRockTexturePath: "res://StsModBloodywolf/scenes/bloodywolf_arm_rock.png",
-            ArmPaperTexturePath: "res://StsModBloodywolf/scenes/bloodywolf_arm_paper.png",
-            ArmScissorsTexturePath: "res://StsModBloodywolf/scenes/bloodywolf_arm_scissors.png"));
+            ArmPointingTexturePath: "res://StsModBloodywolf/scenes/multiplayer_arms/bloodywolf_arm_pointing.png",
+            ArmRockTexturePath: "res://StsModBloodywolf/scenes/multiplayer_arms/bloodywolf_arm_rock.png",
+            ArmPaperTexturePath: "res://StsModBloodywolf/scenes/multiplayer_arms/bloodywolf_arm_paper.png",
+            ArmScissorsTexturePath: "res://StsModBloodywolf/scenes/multiplayer_arms/bloodywolf_arm_scissors.png"));
 
     public override bool RequiresEpochAndTimeline => false;
     public override float AttackAnimDelay => 0f;

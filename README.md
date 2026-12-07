@@ -23,7 +23,7 @@ https://glitchedreme.github.io/SlayTheSpire2ModdingTutorials/index.html
 `Upload Workshop` 任务上传。
 
 ### 前置要求
-本mod使用 [STS2-RitsuLib](https://github.com/BAKAOLC/STS2-RitsuLib) 作为前置开发。游玩前请安装完整的 `STS2-RitsuLib` 运行时目录。当前开发版本对应 RitsuLib `0.6.11`，并同时维护游戏正式版 `0.107.1` 与 beta `0.113.0`。
+本mod使用 [STS2-RitsuLib](https://github.com/BAKAOLC/STS2-RitsuLib) 作为前置开发。游玩前请安装完整的 `STS2-RitsuLib` 运行时目录。编译引用 RitsuLib `0.6.14`，运行时要求 `0.6.16` 及以上，并同时维护游戏正式版 `0.111.1` 与 beta `0.114.0`。
 
 迁移到 RitsuLib 后，内容 ID、旧存档和旧版独立音效配置键不再直接兼容。
 

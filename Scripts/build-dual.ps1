@@ -1,5 +1,5 @@
 param(
-    [ValidateSet("all", "0.107.1", "0.113.0")]
+    [ValidateSet("all", "0.111.1", "0.114.0")]
     [string]$Target = "all",
     [switch]$SkipPck,
     [switch]$SkipDeploy
@@ -18,8 +18,8 @@ $loaderOutput = Join-Path $projectRoot "loader\bin\Release\net9.0\StsModBloodywo
 $pckName = "StsModBloodywolf.pck"
 $packagePck = Join-Path $packageRoot $pckName
 $godotLog = Join-Path $workshopRoot "godot-export.log"
-$stableRefs = Join-Path $projectRoot "refs\game\0.107.1"
-$betaRefs = Join-Path $projectRoot "refs\game\0.113.0"
+$stableRefs = Join-Path $projectRoot "refs\game\0.111.1"
+$betaRefs = Join-Path $projectRoot "refs\game\0.114.0"
 $gameRoot = "D:\Program Files (x86)\Steam\steamapps\common\Slay the Spire 2"
 $uploaderRoot = "D:\ModUploader-win-x64\StsModBloodywolf"
 $uploaderContent = Join-Path $uploaderRoot "content"
@@ -44,8 +44,8 @@ function Invoke-Checked {
 function Get-ArtifactDirectory {
     param([string]$ApiCompat)
 
-    $relative = if ($ApiCompat -eq "0.107.1") {
-        "lib\StsModBloodywolf.Compat.0.107.1"
+    $relative = if ($ApiCompat -eq "0.111.1") {
+        "lib\StsModBloodywolf.Compat.0.111.1"
     } else {
         "lib\StsModBloodywolf"
     }
@@ -99,8 +99,8 @@ function Write-PackageManifest {
     ) | ConvertFrom-Json
 
     $artifactEntries = foreach ($apiCompat in ($Targets | Sort-Object)) {
-        $relativeDir = if ($apiCompat -eq "0.107.1") {
-            "lib/StsModBloodywolf.Compat.0.107.1"
+        $relativeDir = if ($apiCompat -eq "0.111.1") {
+            "lib/StsModBloodywolf.Compat.0.111.1"
         } else {
             "lib/StsModBloodywolf"
         }
@@ -228,7 +228,7 @@ New-Item -ItemType Directory -Path $workshopRoot -Force | Out-Null
 [System.IO.File]::WriteAllText((Join-Path $workshopRoot ".gdignore"), "")
 [System.IO.File]::WriteAllText((Join-Path $projectRoot "refs\.gdignore"), "")
 
-$targets = if ($Target -eq "all") { @("0.107.1", "0.113.0") } else { @($Target) }
+$targets = if ($Target -eq "all") { @("0.111.1", "0.114.0") } else { @($Target) }
 Reset-Package
 
 foreach ($apiCompat in $targets) {
@@ -237,16 +237,16 @@ foreach ($apiCompat in $targets) {
 
 if ($Target -eq "all") {
     # Leave the project restored/built against stable for Godot export and IDE consistency.
-    Invoke-Checked "Restore default package state 0.107.1" {
-        dotnet restore $projectFile -p:Sts2ApiCompat=0.107.1
+    Invoke-Checked "Restore default package state 0.111.1" {
+        dotnet restore $projectFile -p:Sts2ApiCompat=0.111.1
     }
-    Invoke-Checked "Build default package state 0.107.1" {
+    Invoke-Checked "Build default package state 0.111.1" {
         dotnet build $projectFile -c Release --no-restore --nologo `
-            -p:Sts2ApiCompat=0.107.1 `
+            -p:Sts2ApiCompat=0.111.1 `
             -p:CopyModOnBuild=false
     }
     Copy-Item -LiteralPath $buildOutput `
-        -Destination (Join-Path (Get-ArtifactDirectory "0.107.1") "StsModBloodywolf.dll") -Force
+        -Destination (Join-Path (Get-ArtifactDirectory "0.111.1") "StsModBloodywolf.dll") -Force
 }
 
 Build-Loader

@@ -22,11 +22,7 @@ public sealed class Bodyguard : BloodywolfCardModel
 
 	protected override async Task OnPlayEffect(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        CardSelectorPrefs prefs;
-        if(PileType.Draw.GetPile(base.Owner).Cards.Count() == 1)
-            prefs = new CardSelectorPrefs(base.SelectionScreenPrompt, 0, 1);
-        else
-            prefs = new CardSelectorPrefs(base.SelectionScreenPrompt, 1);
+        CardSelectorPrefs prefs = new CardSelectorPrefs(base.SelectionScreenPrompt, 1);
 		List<CardModel> cardsIn = (from c in PileType.Draw.GetPile(base.Owner).Cards
 			orderby c.Rarity, c.Id
 			select c).ToList();
@@ -37,7 +33,7 @@ public sealed class Bodyguard : BloodywolfCardModel
             await CardPileCmd.Add(this, PileType.Draw, CardPilePosition.Random);
         }
         if(cardModel != null)
-        await CardCmd.AutoPlay(choiceContext, cardModel, null);
+        await CardPileCmd.Add(cardModel, PileType.Hand);
     }
 
 	protected override void OnUpgrade()

@@ -18,7 +18,7 @@ public sealed class Ubiquitous : BloodywolfCardModel
     public override string PortraitPath => AssetProfile.PortraitPath!;
 
     public Ubiquitous()
-        : base(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
+        : base(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
     {
     }
 

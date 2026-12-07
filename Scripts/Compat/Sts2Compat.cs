@@ -20,9 +20,7 @@ public static class Sts2Compat
         CardModel card,
         CardPlay cardPlay)
     {
-#if STS2_API_0_107_1
-        return command.FromCard(card);
-#elif STS2_API_0_113_0
+#if STS2_API_0_111_1 || STS2_API_0_114_0
         return command.FromCard(card, cardPlay);
 #else
 #error Unsupported Sts2ApiCompat. Add an explicit AttackCommand.FromCard branch.
@@ -37,9 +35,9 @@ public static class Sts2Compat
         Creature? dealer,
         CardModel? cardSource)
     {
-#if STS2_API_0_107_1
-        return CreatureCmd.Damage(context, target, amount, props, dealer, cardSource);
-#elif STS2_API_0_113_0
+#if STS2_API_0_111_1
+        return CreatureCmd.Damage(context, target, amount, props, dealer, cardSource, null);
+#elif STS2_API_0_114_0
         return CreatureCmd.Damage(
             context,
             new[] { target },
@@ -62,9 +60,9 @@ public static class Sts2Compat
         Creature? dealer,
         CardModel? cardSource)
     {
-#if STS2_API_0_107_1
-        return CreatureCmd.Damage(context, targets, amount, props, dealer, cardSource);
-#elif STS2_API_0_113_0
+#if STS2_API_0_111_1
+        return CreatureCmd.Damage(context, targets, amount, props, dealer, cardSource, null);
+#elif STS2_API_0_114_0
         return CreatureCmd.Damage(
             context,
             targets,
@@ -87,9 +85,9 @@ public static class Sts2Compat
         Creature? dealer,
         CardModel? cardSource)
     {
-#if STS2_API_0_107_1
-        return CreatureCmd.Damage(context, target, amount, props, dealer, cardSource);
-#elif STS2_API_0_113_0
+#if STS2_API_0_111_1
+        return CreatureCmd.Damage(context, target, amount, props, dealer, cardSource, null);
+#elif STS2_API_0_114_0
         return CreatureCmd.Damage(
             context,
             new[] { target },
@@ -117,19 +115,7 @@ public static class Sts2Compat
         CardPreviewMode previewMode,
         out IEnumerable<AbstractModel> modifiers)
     {
-#if STS2_API_0_107_1
-        return Hook.ModifyDamage(
-            runState,
-            combatState,
-            target,
-            dealer,
-            amount,
-            props,
-            cardSource,
-            hookType,
-            previewMode,
-            out modifiers);
-#elif STS2_API_0_113_0
+#if STS2_API_0_111_1 || STS2_API_0_114_0
         return Hook.ModifyDamage(
             runState,
             combatState,
@@ -149,9 +135,7 @@ public static class Sts2Compat
 
     public static Player GetPlayerCompat(this CardPlay cardPlay)
     {
-#if STS2_API_0_107_1
-        return cardPlay.Card.Owner;
-#elif STS2_API_0_113_0
+#if STS2_API_0_111_1 || STS2_API_0_114_0
         return cardPlay.Player;
 #else
 #error Unsupported Sts2ApiCompat. Add an explicit CardPlay player branch.
@@ -160,9 +144,7 @@ public static class Sts2Compat
 
     public static CardModel CreateDupeCompat(this CardModel card, Player owner)
     {
-#if STS2_API_0_107_1
-        return card.CreateDupe();
-#elif STS2_API_0_113_0
+#if STS2_API_0_111_1 || STS2_API_0_114_0
         return card.CreateDupe(owner);
 #else
 #error Unsupported Sts2ApiCompat. Add an explicit CardModel.CreateDupe branch.
@@ -177,9 +159,7 @@ public static class Sts2Compat
         Creature dealer,
         CardModel? cardSource)
     {
-#if STS2_API_0_107_1
-        return power.ModifyDamageAdditive(target, amount, props, dealer, cardSource);
-#elif STS2_API_0_113_0
+#if STS2_API_0_111_1 || STS2_API_0_114_0
         return power.ModifyDamageAdditive(target, amount, props, dealer, cardSource, null);
 #else
 #error Unsupported Sts2ApiCompat. Add an explicit StrengthPower damage branch.
@@ -194,9 +174,7 @@ public static class Sts2Compat
         Creature dealer,
         CardModel? cardSource)
     {
-#if STS2_API_0_107_1
-        return power.ModifyDamageMultiplicative(target, amount, props, dealer, cardSource);
-#elif STS2_API_0_113_0
+#if STS2_API_0_111_1 || STS2_API_0_114_0
         return power.ModifyDamageMultiplicative(target, amount, props, dealer, cardSource, null);
 #else
 #error Unsupported Sts2ApiCompat. Add an explicit VulnerablePower damage branch.

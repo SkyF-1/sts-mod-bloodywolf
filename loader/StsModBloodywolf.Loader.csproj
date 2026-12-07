@@ -9,7 +9,7 @@
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <EnableDefaultItems>false</EnableDefaultItems>
     <IsPackable>false</IsPackable>
-    <Sts2RefDir Condition="'$(Sts2RefDir)' == ''">$(MSBuildProjectDirectory)\..\refs\game\0.107.1</Sts2RefDir>
+    <Sts2RefDir Condition="'$(Sts2RefDir)' == ''">$(MSBuildProjectDirectory)\..\refs\game\0.111.1</Sts2RefDir>
   </PropertyGroup>
 
   <ItemGroup>

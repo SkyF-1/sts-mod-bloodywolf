@@ -10,6 +10,7 @@ using StsModBloodywolf.Scripts.Char;
 using StsModBloodywolf.Scripts.UI;
 using STS2RitsuLib;
 using STS2RitsuLib.Combat.SecondaryResources;
+using STS2RitsuLib.Scaffolding.Godot.NodeAttachments;
 
 namespace StsModBloodywolf.Scripts.Resources;
 
@@ -45,7 +46,8 @@ public static class BloodywolfResources
             "clout_combat_counter",
             _ => InstantiateUiScene<CloutCombatCounterUi>(
                 "res://StsModBloodywolf/scenes/secondary_resources/clout_combat_counter.tscn"),
-            context => context.Node.Refresh(context));
+            context => context.Node.Refresh(context),
+            new NodeAttachmentOptions { InsertAfterName = "EnergyCounterContainer" });
 
         registry.RegisterCardUi(
             "clout_card_cost",

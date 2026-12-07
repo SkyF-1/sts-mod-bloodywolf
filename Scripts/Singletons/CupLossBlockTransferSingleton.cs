@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
+using StsModBloodywolf.Scripts.Cards;
 using StsModBloodywolf.Scripts.Powers;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Models;
@@ -38,11 +39,16 @@ public class CupLossBlockTransferSingleton : HookedSingletonModel
         // 与原 Power 内实现保持一致：只处理玩家造成的伤害，且必须真的削减了格挡。
         if (dealer == null || !dealer.IsPlayer) return;
         if (target == null || result == null || result.BlockedDamage <= 0) return;
+        // 只有攻击伤害才转移格挡，与能力描述“被攻击伤害削减的格挡”一致。
+        if (!props.IsPoweredAttack()) return;
 
         CupLossPower? power = target.GetPower<CupLossPower>();
         if (power == null) return;
 
+        // 卡牌可以放大本次转移的格挡量（如杯论打击的翻倍）。
+        decimal multiplier = (cardSource as BloodywolfCardModel)?.CupLossBlockTransferMultiplier ?? 1m;
+
         power.TriggerFlash();
-        await CreatureCmd.GainBlock(dealer, new BlockVar(result.BlockedDamage, ValueProp.Unpowered), null);
+        await CreatureCmd.GainBlock(dealer, new BlockVar(result.BlockedDamage * multiplier, ValueProp.Unpowered), null);
     }
 }

@@ -26,6 +26,11 @@ public abstract class BloodywolfCardModel : ModCardTemplate
 
 	public override string PortraitPath => AssetProfile.PortraitPath!;
 
+	/// <summary>
+	/// 本牌触发杯级丧失格挡转移时的倍率。默认为 1；杯论打击覆写为 2。
+	/// </summary>
+	public virtual decimal CupLossBlockTransferMultiplier => 1m;
+
 	protected abstract Task OnPlayEffect(PlayerChoiceContext choiceContext, CardPlay cardPlay);
 	protected sealed override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
 	{
